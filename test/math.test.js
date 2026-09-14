@@ -92,4 +92,68 @@ describe('Biblioteca matemática.', () => {
         expect(fibonacci(5)).toBe(5);
         expect(fibonacci(10)).toBe(55);
     })
+    it('dividir', ()=>{
+        expect(() => dividir(10, 0)).toThrow('Divisão por zero não é permitida.');
+    })
+    it('deve calcular fatorial de zero e um.', () => {
+
+        expect(fatorial(0)).toBe(1);
+        expect(fatorial(1)).toBe(1);
+
+    })
+
+    it('deve impedir fatorial de número negativo.', () => {
+
+        expect(() => fatorial(-5))
+            .toThrow('Fatorial de número negativo não é permitido.');
+
+    })
+
+    it('deve impedir média de lista vazia ou inválida.', () => {
+
+        expect(() => media([]))
+            .toThrow('É necessário informar uma lista de números válida.');
+
+        expect(() => media('teste'))
+            .toThrow('É necessário informar uma lista de números válida.');
+
+    })
+
+    it('deve verificar números primos não inteiros.', () => {
+
+        expect(ehPrimo(2.5)).toBe(false);
+
+    })
+
+    it('deve identificar números primos e não primos.', () => {
+
+        expect(ehPrimo(9)).toBe(false);
+        expect(ehPrimo(11)).toBe(true);
+
+    })
+
+    it('deve limitar um valor entre mínimo e máximo.', () => {
+
+        expect(limitar(5, 1, 10)).toBe(5);
+        expect(limitar(0, 1, 10)).toBe(1);
+        expect(limitar(15, 1, 10)).toBe(10);
+
+    })
+
+    it('deve impedir mínimo maior que máximo.', () => {
+
+        expect(() => limitar(5, 10, 1))
+            .toThrow('O valor mínimo não pode ser maior que o máximo.');
+
+    })
+
+    it('deve impedir posição inválida no fibonacci.', () => {
+
+        expect(() => fibonacci(-1))
+            .toThrow('A posição deve ser um número inteiro não negativo.');
+
+        expect(() => fibonacci(2.5))
+            .toThrow('A posição deve ser um número inteiro não negativo.');
+
+    })
 });
