@@ -27,3 +27,5 @@ export async function converterMoeda(valor, moedaOrigem, moedaDestino) {
   const cotacao = await buscarCotacao(moedaOrigem, moedaDestino);
   return Number((valor * cotacao).toFixed(2));
 }
+
+
